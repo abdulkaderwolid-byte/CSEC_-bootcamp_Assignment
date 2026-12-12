@@ -1,282 +1,271 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>TaskFlow</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  
- <header>
-    <h1>TaskFlow</h1>
-
-    <nav>
-        <a href="#dashboard">Dashboard</a>
-        <a href="#my-tasks">My Tasks</a>
-        <a href="#categories">Categories</a>
-        <a href="#about">About</a>
+  <header class="header">
+    <h1 class="logo">TaskFlow</h1>
+    <nav class="nav">
+      <a href="#dashboard">Dashboard</a>
+      <a href="#my-tasks">My Tasks</a>
+      <a href="#categories">Categories</a>
+      <a href="#about">About</a>
     </nav>
- </header>
- <main>
-  <section>
-   <h2>User Profile</h2>
-    <p>Username: Wolid</p>
-    <p>Role: Student</p>
-  </section>
-  <section id="dashboard">
-    <h2>Dashboard Overview</h2>
+  </header>
 
-     <dl>
-       <dt>Total Tasks</dt>
-       <dd>15</dd>
+  <main class="container">
+    <section class="box profile-box">
+      <h2>User Profile</h2>
+      <p>Username: Wolid</p>
+      <p>Role: Student</p>
+    </section>
 
-       <dt>Completed Tasks</dt>
-       <dd>7</dd>
+    <section id="dashboard" class="box">
+      <h2>Dashboard Overview</h2>
+      <dl class="stats-grid">
+        <div class="stat-card">
+          <dt>Total Tasks</dt>
+          <dd>15</dd>
+        </div>
+        <div class="stat-card completed-stat">
+          <dt>Completed Tasks</dt>
+          <dd>7</dd>
+        </div>
+        <div class="stat-card pending-stat">
+          <dt>Pending Tasks</dt>
+          <dd>5</dd>
+        </div>
+        <div class="stat-card overdue-stat">
+          <dt>Overdue Tasks</dt>
+          <dd>3</dd>
+        </div>
+      </dl>
+    </section>
 
-       <dt>Pending Tasks</dt>
-       <dd>5</dd>
-
-       <dt>Overdue Tasks</dt>
-       <dd>3</dd>
-    </dl>
-          
-  </section>
- <section>
-    <h2>Create New Task</h2>
-
-    <form>
+    <section class="box">
+      <h2>Create New Task</h2>
+      <form class="task-form">
         <fieldset>
-            <legend>Task Information</legend>
+          <legend>Task Information</legend>
 
+          <div class="field">
             <label for="title">Task Title:</label>
             <input type="text" id="title" name="title" required>
+          </div>
 
-            <br><br>
-
+          <div class="field">
             <label for="description">Description:</label>
             <textarea id="description" name="description"></textarea>
+          </div>
 
-            <br><br>
-
+          <div class="field">
             <label for="date">Due Date:</label>
             <input type="date" id="date" name="date">
+          </div>
 
-            <br><br>
-
+          <div class="field">
             <label for="priority">Priority:</label>
             <select id="priority" name="priority">
-                <option>Low</option>
-                <option>Medium</option>
-                <option>High</option>
+              <option>Low</option>
+              <option>Medium</option>
+              <option>High</option>
             </select>
+          </div>
 
-            <br><br>
-
+          <div class="field">
             <label for="category">Category:</label>
             <select id="category" name="category">
-                <option>Personal</option>
-                <option>Education</option>
-                <option>Work</option>
-                <option>Health</option>
-                <option>Other</option>
+              <option>Personal</option>
+              <option>Education</option>
+              <option>Work</option>
+              <option>Health</option>
+              <option>Other</option>
             </select>
+          </div>
 
-            <br><br>
-
+          <div class="field">
             <label for="status">Status:</label>
             <select id="status" name="status">
-                <option>Pending</option>
-                <option>In Progress</option>
-                <option>Completed</option>
+              <option>Pending</option>
+              <option>In Progress</option>
+              <option>Completed</option>
             </select>
+          </div>
 
-            <br><br>
-
+          <div class="field checkbox-field">
             <input type="checkbox" id="reminder" name="reminder">
             <label for="reminder">Task Reminder</label>
+          </div>
 
-            <br><br>
-
-            <button type="submit">Create Task</button>
-
+          <button type="submit" class="submit-btn">Create Task</button>
         </fieldset>
-    </form>
- </section>
- 
- <section id="my-tasks">
-    <h2>My Tasks</h2>
+      </form>
+    </section>
 
-    <table border="1">
+    <section id="my-tasks" class="box">
+      <h2>My Tasks</h2>
+      <table class="tasks-table">
         <thead>
-            <tr>
-                <th>Task Title</th>
-                <th>Description</th>
-                <th>Due Date</th>
-                <th>Priority</th>
-                <th>Category</th>
-                <th>Status</th>
-                <th>Complete</th>
-                <th>Actions</th>
-            </tr>
+          <tr>
+            <th>Task Title</th>
+            <th>Description</th>
+            <th>Due Date</th>
+            <th>Priority</th>
+            <th>Category</th>
+            <th>Status</th>
+            <th>Complete</th>
+            <th>Actions</th>
+          </tr>
         </thead>
-
         <tbody>
-            <tr>
-                <td>Study HTML</td>
-                <td>Practise HTML elements</td>
-                <td>2026-12-12</td>
-                <td>High</td>
-                <td>Education</td>
-                <td>Pending</td>
-                <td><input type="checkbox"></td>
-                <td>
-                    <button type="button">Edit</button>
-                    <button type="button">Delete</button>
-                </td>
-            </tr>
+          <tr class="task-card is-pending">
+            <td>Study HTML</td>
+            <td>Practise HTML elements</td>
+            <td>2026-12-12</td>
+            <td class="prio-high">High</td>
+            <td>Education</td>
+            <td class="status-pending">Pending</td>
+            <td><input type="checkbox"></td>
+            <td class="actions">
+              <button type="button" class="edit-btn">Edit</button>
+              <button type="button" class="delete-btn">Delete</button>
+            </td>
+          </tr>
 
-            <tr>
-                <td>Read Quran</td>
-                <td>Read daily pages</td>
-                <td>2026-12-12</td>
-                <td>High</td>
-                <td>Personal</td>
-                <td>In Progress</td>
-                <td><input type="checkbox"></td>
-                <td>
-                    <button type="button">Edit</button>
-                    <button type="button">Delete</button>
-                </td>
-            </tr>
+          <tr class="task-card is-progress">
+            <td>Read Quran</td>
+            <td>Read daily pages</td>
+            <td>2026-12-12</td>
+            <td class="prio-high">High</td>
+            <td>Personal</td>
+            <td class="status-progress">In Progress</td>
+            <td><input type="checkbox"></td>
+            <td class="actions">
+              <button type="button" class="edit-btn">Edit</button>
+              <button type="button" class="delete-btn">Delete</button>
+            </td>
+          </tr>
 
-            <tr>
-                <td>Exercise</td>
-                <td>Daily physical activity</td>
-                <td>2026-12-13</td>
-                <td>Medium</td>
-                <td>Health</td>
-                <td>Pending</td>
-                <td><input type="checkbox"></td>
-                <td>
-                    <button type="button">Edit</button>
-                    <button type="button">Delete</button>
-                </td>
-            </tr>
+          <tr class="task-card is-pending">
+            <td>Exercise</td>
+            <td>Daily physical activity</td>
+            <td>2026-12-13</td>
+            <td class="prio-medium">Medium</td>
+            <td>Health</td>
+            <td class="status-pending">Pending</td>
+            <td><input type="checkbox"></td>
+            <td class="actions">
+              <button type="button" class="edit-btn">Edit</button>
+              <button type="button" class="delete-btn">Delete</button>
+            </td>
+          </tr>
 
-            <tr>
-                <td>Complete Assignment</td>
-                <td>Finish geology assignment</td>
-                <td>2026-12-14</td>
-                <td>High</td>
-                <td>Education</td>
-                <td>Completed</td>
-                <td><input type="checkbox" checked></td>
-                <td>
-                    <button type="button">Edit</button>
-                    <button type="button">Delete</button>
-                </td>
-            </tr>
+          <tr class="task-card is-completed">
+            <td>Complete Assignment</td>
+            <td>Finish geology assignment</td>
+            <td>2026-12-14</td>
+            <td class="prio-high">High</td>
+            <td>Education</td>
+            <td class="status-completed">Completed</td>
+            <td><input type="checkbox" checked></td>
+            <td class="actions">
+              <button type="button" class="edit-btn">Edit</button>
+              <button type="button" class="delete-btn">Delete</button>
+            </td>
+          </tr>
 
-            <tr>
-                <td>Organize Workspace</td>
-                <td>Clean study desk</td>
-                <td>2026-12-15</td>
-                <td>Low</td>
-                <td>Personal</td>
-                <td>Pending</td>
-                <td><input type="checkbox"></td>
-                <td>
-                    <button type="button">Edit</button>
-                    <button type="button">Delete</button>
-                </td>
-            </tr>
+          <tr class="task-card is-pending">
+            <td>Organize Workspace</td>
+            <td>Clean study desk</td>
+            <td>2026-12-15</td>
+            <td class="prio-low">Low</td>
+            <td>Personal</td>
+            <td class="status-pending">Pending</td>
+            <td><input type="checkbox"></td>
+            <td class="actions">
+              <button type="button" class="edit-btn">Edit</button>
+              <button type="button" class="delete-btn">Delete</button>
+            </td>
+          </tr>
         </tbody>
-    </table>
- </section>
- 
- <section id="categories">
-    <h2>Task Categories</h2>
+      </table>
+    </section>
 
-    <ul>
-        <li>
-            <h3>Personal</h3>
-            <p>Tasks related to personal life and daily activities.</p>
+    <section id="categories" class="box">
+      <h2>Task Categories</h2>
+      <ul class="category-list">
+        <li class="cat-item cat-personal">
+          <h3>Personal</h3>
+          <p>Tasks related to personal life and daily activities.</p>
         </li>
-
-        <li>
-            <h3>Education</h3>
-            <p>Tasks related to studying and academic assignments.</p>
+        <li class="cat-item cat-education">
+          <h3>Education</h3>
+          <p>Tasks related to studying and academic assignments.</p>
         </li>
-
-        <li>
-            <h3>Work</h3>
-            <p>Tasks related to professional responsibilities.</p>
+        <li class="cat-item cat-work">
+          <h3>Work</h3>
+          <p>Tasks related to professional responsibilities.</p>
         </li>
-
-        <li>
-            <h3>Health</h3>
-            <p>Tasks related to fitness and personal well-being.</p>
+        <li class="cat-item cat-health">
+          <h3>Health</h3>
+          <p>Tasks related to fitness and personal well-being.</p>
         </li>
-
-        <li>
-            <h3>Other</h3>
-            <p>Tasks that don't belong to the other categories.</p>
+        <li class="cat-item cat-other">
+          <h3>Other</h3>
+          <p>Tasks that don't belong to the other categories.</p>
         </li>
-    </ul>
- </section>
+      </ul>
+    </section>
 
- <section id="search">
-    <h2>Search and Filter Tasks</h2>
+    <section id="search" class="box">
+      <h2>Search and Filter Tasks</h2>
+      <form class="search-form">
+        <div class="search-item">
+          <label for="search-task">Search Tasks:</label>
+          <input type="text" id="search-task" name="search-task">
+        </div>
 
-    <form>
-        <label for="search-task">Search Tasks:</label>
-        <input type="text" id="search-task" name="search-task">
-
-        <br><br>
-
-        <label for="bll-category">Category:</label>
-        <select id="bll-category" name="bll-category">
+        <div class="search-item">
+          <label for="bll-category">Category:</label>
+          <select id="bll-category" name="bll-category">
             <option>All</option>
             <option>Personal</option>
             <option>Education</option>
             <option>Work</option>
             <option>Health</option>
             <option>Other</option>
-        </select>
+          </select>
+        </div>
 
-        <br><br>
-
-        <label for="filter">Status:</label>
-        <select id="filter" name="filter">
+        <div class="search-item">
+          <label for="filter">Status:</label>
+          <select id="filter" name="filter">
             <option>All</option>
             <option>Pending</option>
             <option>In Progress</option>
             <option>Completed</option>
-        </select>
+          </select>
+        </div>
 
-        <br><br>
+        <button type="submit" class="submit-btn">Filter Tasks</button>
+      </form>
+    </section>
+  </main>
 
-        <button type="submit">Filter Tasks</button>
-    </form>
- </section>
- </main>
-<footer id="about">
-    <h2>About TaskFlow</h2>
-
-    <p>TaskFlow helps users organize and manage their daily tasks.</p>
-
-    <p>Developed by:Dr. Wolid</p>
-
-    <p>Contact:
-        <a href="mailto:abdulkaderwolid@gmail.com"target="_blank">Email Us</a>
-    </p>
-
-    <p>© 2026 Wolid Abdulkader TaskFlow Project. All rights reserved.</p>
-</footer>
-
-
-
+  <footer id="about" class="footer">
+    <div>
+      <h2>About TaskFlow</h2>
+      <p>TaskFlow helps users organize and manage their daily tasks.</p>
+      <p>Developed by: Dr. Wolid</p>
+    </div>
+    <div>
+      <p>Contact: <a href="mailto:abdulkaderwolid@gmail.com" target="_blank">Email Us</a></p>
+      <p>© 2026 Wolid Abdulkader TaskFlow Project. All rights reserved.</p>
+    </div>
+  </footer>
 </body>
-
 </html>
